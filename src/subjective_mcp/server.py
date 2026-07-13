@@ -2,12 +2,12 @@
 
 Exposes the ``subjective_control_lib`` ``SubjectiveControlService`` surface as
 Model Context Protocol tools. This is a third thin adapter alongside
-``subjective_cli`` (CLI) and ``subjective_fastapi`` (HTTP): all three share the
+``subjective_cli`` (CLI) and ``subjective_pipeline_fastapi`` (HTTP): all three share the
 same service object, so behaviour stays consistent across surfaces.
 
 This server is single-user by design — it operates on one ``USERDATA_PATH``,
 the same way ``subcli`` does. Multiuser scoping (per-user R2 prefixes via
-Firebase tokens) lives in ``subjective_fastapi`` and is intentionally not
+Firebase tokens) lives in ``subjective_pipeline_fastapi`` and is intentionally not
 replicated here; a remote, multiuser MCP transport can be layered on later.
 
 Run it with::

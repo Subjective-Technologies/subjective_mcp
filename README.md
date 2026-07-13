@@ -2,7 +2,7 @@
 
 A [Model Context Protocol](https://modelcontextprotocol.io) (MCP) **stdio** server
 for Subjective. It is a thin adapter over `subjective_control_lib`, alongside the
-`subjective_cli` (`subcli`) and `subjective_fastapi` adapters — all three drive the
+`subjective_cli` (`subcli`) and `subjective_pipeline_fastapi` adapters — all three drive the
 same `SubjectiveControlService`, so behaviour is consistent across surfaces.
 
 An MCP client (Cursor, Claude Desktop, etc.) launches this server as a subprocess
@@ -13,7 +13,7 @@ pipelines, plugins, context search, logs, and service lifecycle.
 
 This server operates on **one** `USERDATA_PATH`, exactly like `subcli`. The
 multiuser model (per-user R2 prefixes resolved from Firebase bearer tokens) lives
-in `subjective_fastapi` and is intentionally not duplicated here. A remote,
+in `subjective_pipeline_fastapi` and is intentionally not duplicated here. A remote,
 multiuser MCP transport (Streamable HTTP) can be layered on later — the tool
 definitions in `server.py` are transport-agnostic and would be reused.
 
