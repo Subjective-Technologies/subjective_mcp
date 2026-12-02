@@ -22,7 +22,7 @@ permissions:
 jobs:
   test:
     name: Test
-    runs-on: [self-hosted, linux]
+    runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
@@ -52,7 +52,7 @@ jobs:
     name: Deploy
     needs: test
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    runs-on: [self-hosted, linux]
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     # One deploy at a time, and a newer push never cancels a deploy halfway.
     concurrency:
